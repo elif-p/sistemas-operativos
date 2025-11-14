@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Formulario</title>
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #000;
+      color: #fff;
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* Botón Inicio */
+    .btn-inicio {
+      text-decoration: none;
+      background: red;
+      padding: 10px 18px;
+      color: black;
+      font-weight: bold;
+      border-radius: 6px;
+      box-shadow: 0 0 12px red;
+      transition: 0.3s;
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      z-index: 1000;
+      font-size: 0.9rem;
+    }
+
+    .btn-inicio:hover { background: #ff4444; }
+
+    h1 {
+      color: red;
+      text-shadow: 0 0 10px red;
+      margin-top: 60px;
+      margin-bottom: 20px;
+      font-size: 2rem;
+      text-align: center;
+      padding: 0 15px;
+      max-width: 90%;
+      word-wrap: break-word;
+    }
+
+    form {
+      background: rgba(20, 20, 20, 0.9);
+      padding: 20px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 500px;
+      border: 3px solid red;
+      box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      color: red;
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 5px;
+      border-radius: 6px;
+      border: 1px solid #444;
+      background: #111;
+      color: white;
+      font-size: 1rem;
+    }
+
+    button, .btn-link {
+      background: red;
+      border: none;
+      padding: 14px;
+      color: black;
+      font-weight: bold;
+      width: 48%;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 0 12px red;
+      text-decoration: none;
+      text-align: center;
+      font-size: 1rem;
+      display: inline-block;
+    }
+
+    button:hover, .btn-link:hover {
+      background: #ff4444;
+      transform: scale(1.05);
+    }
+
+    .btn-ver {
+      background: #770000;
+      border: 2px solid red;
+      color: white;
+    }
+
+    .btn-ver:hover {
+      background: #aa0000;
+    }
+
+    .botones {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      gap: 10px;
+    }
+
+    /* Botones Siguiente / Atrás */
+    .navegacion {
+      width: 100%;
+      max-width: 500px;
+      display: flex;
+      justify-content: space-between;
+      margin-top: 25px;
+      gap: 10px;
+    }
+
+    footer {
+      margin-top: 40px;
+      color: #ffb3b3;
+      text-align: center;
+      font-size: 0.9rem;
+      padding-bottom: 20px;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+
+      h1 {
+        font-size: 1.5rem;
+        margin-top: 80px;
+      }
+
+      button, .btn-link {
+        width: 100%;
+      }
+
+      .botones, .navegacion {
+        flex-direction: column;
+      }
+
+      form {
+        padding: 15px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Botón Inicio -->
+  <a class="btn-inicio" href="index.html">Inicio</a>
+
+  <h1>Formulario</h1>
+
+  <form id="formulario">
+    
+    <label for="nombre">Nombre completo:</label>
+    <input type="text" id="nombre" name="nombre" required>
+
+    <label for="contacto">Contacto:</label>
+    <input type="text" id="contacto" name="contacto" required>
+
+    <label for="correo">Correo electrónico:</label>
+    <input type="email" id="correo" name="correo" required>
+
+    <label for="opinion">¿Qué opinas sobre los Sistemas Operativos Inteligentes?</label>
+    <textarea id="opinion" name="opinion" rows="4" required></textarea>
+
+    <div class="botones">
+
+      <button type="submit">Guardar</button>
+
+      <button type="button" class="btn-ver" onclick="window.location.href='almacenamiento.html'">
+        Archivos
+      </button>
+
+    </div>
+
+  </form>
+
+  <div class="navegacion">
+    <a class="btn-link" href="video.html">← Atrás</a>
+    <a class="btn-link" href="inf.html">Siguiente →</a>
+  </div>
+
+  <footer>
+    © 2025 | diseñado por, Amanda Cristabel Mejía Vásquez | sección 1-2
+  </footer>
+
+  <script>
+    document.getElementById("formulario").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const nombre = document.getElementById("nombre").value;
+      const contacto = document.getElementById("contacto").value;
+      const correo = document.getElementById("correo").value;
+      const opinion = document.getElementById("opinion").value;
+      const fecha = new Date().toLocaleString();
+
+      const datos = JSON.parse(localStorage.getItem("formularioDB")) || [];
+
+      datos.push({ nombre, contacto, correo, opinion, fecha });
+
+      localStorage.setItem("formularioDB", JSON.stringify(datos));
+
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
+

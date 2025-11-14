@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sistemas Operativos Inteligentes — Inicio</title>
+
+  <style>
+    :root{
+      --bg1: #000;
+      --bg2: #160000;
+      --accent: #ff0000;
+      --accent-dark: #770000;
+      --muted: #ffbebe;
+      --card: #111;
+    }
+
+    *{box-sizing:border-box;}
+    html,body{
+      margin:0;
+      padding:0;
+      font-family:"Segoe UI", Arial, sans-serif;
+      background: radial-gradient(ellipse at 10% 10%, #110000 0%, var(--bg2) 25%, var(--bg1) 100%);
+      color:#fff;
+    }
+
+    main{
+      max-width:1100px;
+      margin:2rem auto;
+      padding:0 1rem;
+    }
+
+    /* Título */
+    .title-main{
+      text-align:center;
+      margin-bottom:2rem;
+    }
+    .title-main h1{
+      font-size:2rem;
+      color:var(--accent);
+      text-shadow:0 0 10px #b30000;
+      margin:0;
+    }
+    .title-main p{
+      margin-top:8px;
+      color:#ffdfdf;
+    }
+
+    /* Cuadros organizados en 2 columnas siempre */
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:28px;        /* separación entre cuadros */
+      width:100%;
+      padding:10px 0;
+    }
+
+    .card{
+      background: rgba(255,0,0,0.05);
+      border:1px solid rgba(255,0,0,0.15);
+      padding:20px;
+      border-radius:14px;
+      min-height:130px;
+      margin:10px;     /* margen adicional */
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      transition:0.2s ease-in-out;
+      box-shadow:0 12px 20px rgba(0,0,0,0.55);
+    }
+    .card:hover{
+      transform:scale(1.03);
+      box-shadow:0 20px 45px rgba(255,0,0,0.15);
+    }
+
+    .title{
+      font-weight:800;
+      color:var(--accent);
+      margin-bottom:8px;
+      font-size:1.1rem;
+    }
+
+    .card p{
+      margin:0;
+      color:#ffdede;
+    }
+
+    .cta{
+      margin-top:14px;
+      text-align:right;
+    }
+
+    .btn{
+      background:var(--accent);
+      color:black;
+      padding:10px 14px;
+      border-radius:8px;
+      font-weight:800;
+      text-decoration:none;
+      border:2px solid var(--accent-dark);
+      transition:0.15s;
+    }
+    .btn:hover{
+      background:#cc0000;
+      color:white;
+      transform: translateY(-3px);
+    }
+
+    footer{
+      margin:2.5rem auto;
+      text-align:center;
+      color:#ffbebe;
+      font-size:0.9rem;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:700px){
+      .grid{grid-template-columns:1fr;} /* en celular se ven uno debajo de otro */
+    }
+
+  </style>
+</head>
+<body>
+
+  <main>
+
+    <div class="title-main">
+      <h1>Sistemas Operativos Inteligentes</h1>
+      <p>Explora las secciones del proyecto</p>
+    </div>
+
+    <!-- CUADROS ORGANIZADOS EN 2 - 2 - 2 -->
+    <section>
+      <div class="grid">
+
+        <article class="card">
+          <div class="title">CONCEPTOS</div>
+          <p>Definiciones esenciales y base del tema.</p>
+          <div class="cta"><a class="btn" href="conceptos.html">Ir →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="title">CARACTERÍSTICAS</div>
+          <p>Puntos clave explicados claramente.</p>
+          <div class="cta"><a class="btn" href="caracteristicas.html">Ir →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="title">VIDEO & ENLACES</div>
+          <p>Contenido multimedia y recursos útiles.</p>
+          <div class="cta"><a class="btn" href="video.html">Ir →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="title">FORMULARIO</div>
+          <p>Envía tu opinión o respuesta.</p>
+          <div class="cta"><a class="btn" href="formulario.html">Ir →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="title">REGISTROS</div>
+          <p>Consulta la información guardada.</p>
+          <div class="cta"><a class="btn" href="almacenamiento.html">Ir →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="title">INFORMACION DE CREADOR</div>
+          <p>informacion de la persona que creo el sitio.</p>
+          <div class="cta"><a class="btn" href="inf.html">Ir →</a></div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2025 — Amanda Cristabel Mejia Vasquez | Sección 1-2
+  </footer>
+
+</body>
+</html>
